@@ -1,0 +1,376 @@
+/* =========================================
+   עיצוב בסיסי
+   ========================================= */
+#root {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0;
+  text-align: right;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  direction: rtl;
+  background-color: #f1f5f9;
+}
+
+.dashboard-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  padding: 40px;
+  min-height: 100vh;
+  box-sizing: border-box;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.panel {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  overflow-y: auto;
+}
+
+h2, h3, h4, p {
+  margin-top: 0;
+  text-align: right;
+}
+
+/* =========================================
+   מסך הבית (הדשבורד) והמדדים
+   ========================================= */
+.dashboard-home {
+  padding: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.welcome-header { margin-bottom: 40px; }
+.welcome-header h1 { font-size: 36px; color: #0f172a; margin-bottom: 10px; }
+.welcome-header p { font-size: 18px; color: #64748b; }
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.kpi-card {
+  background: white;
+  padding: 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: 2px solid transparent;
+}
+
+.kpi-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  border-color: #bae6fd;
+}
+
+.kpi-icon {
+  background: #eff6ff;
+  color: #3b82f6;
+  padding: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.kpi-icon.alert { background: #fef2f2; color: #ef4444; }
+.kpi-icon.success { background: #ecfdf5; color: #10b981; }
+
+.kpi-data h3 { font-size: 32px; margin: 0 0 5px 0; color: #1e293b; }
+.kpi-data p { margin: 0; color: #64748b; font-weight: 500; font-size: 16px; }
+
+/* =========================================
+   מסך היסטוריית מבחנים
+   ========================================= */
+.exams-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.exam-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  cursor: pointer;
+  border: 1px solid #e2e8f0;
+  transition: all 0.2s;
+}
+
+.exam-item:hover {
+  border-color: #3b82f6;
+  background: #f8fafc;
+}
+
+.exam-info h3 { margin: 0 0 5px 0; color: #1e293b; }
+.exam-info p { margin: 0; color: #64748b; font-size: 14px; }
+.exam-stats { display: flex; gap: 20px; text-align: left; }
+.exam-stat-box { background: #f1f5f9; padding: 10px 15px; border-radius: 8px; text-align: center; }
+.exam-stat-box strong { display: block; font-size: 20px; color: #3b82f6; }
+.exam-stat-box span { font-size: 12px; color: #64748b; }
+
+/* =========================================
+   מסך המעבדה (הטבלה והגרפים)
+   ========================================= */
+.top-nav {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: -10px;
+}
+
+.back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: white;
+  border: 1px solid #cbd5e1;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 500;
+  font-size: 15px;
+  color: #334155;
+  transition: all 0.2s;
+}
+
+.back-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+
+.filter-alert {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-bottom: 15px;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.clear-filter-btn {
+  background: white;
+  border: 1px solid #fca5a5;
+  color: #ef4444;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.data-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.data-table th, .data-table td { border-bottom: 1px solid #e2e8f0; padding: 16px 10px; text-align: right; }
+.data-table th { background-color: #f8fafc; font-weight: 600; color: #334155; font-size: 15px; }
+.data-table input { width: 80px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; text-align: center; }
+.data-table .name-input { width: 90%; padding: 8px; border: 1px solid transparent; text-align: right; background: transparent; }
+.data-table .name-input:hover, .data-table .name-input:focus { border-color: #cbd5e1; background: white; }
+
+.at-risk td { background-color: #fef2f2 !important; border-bottom-color: #fee2e2 !important; }
+.at-risk .name-input { color: #b91c1c; font-weight: 500; }
+.at-risk input[type="number"] { background-color: #fff1f2; color: #be123c; border-color: #fecdd3; font-weight: bold; }
+
+.add-btn { margin-top: 15px; background-color: #3b82f6; color: white; border: none; padding: 10px 15px; border-radius: 6px; cursor: pointer; font-size: 15px; width: 100%; }
+.export-btn { background-color: #10b981; color: white; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+.action-btns { display: flex; gap: 5px; justify-content: center; }
+.profile-btn { background-color: transparent; color: #3b82f6; border: none; cursor: pointer; padding: 6px; border-radius: 6px; }
+.delete-btn { background-color: transparent; color: #ef4444; border: none; cursor: pointer; padding: 6px; border-radius: 6px; }
+.delete-col { width: 60px; text-align: center !important; }
+
+/* סרגל המיון */
+.table-header-controls { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 15px; }
+.table-header-controls h3 { margin: 0; color: #1e293b; }
+.sort-select { padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 14px; background-color: #f8fafc; color: #334155; cursor: pointer; outline: none; }
+.sort-select:focus { border-color: #3b82f6; box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1); }
+
+/* כרטיסיות סטטיסטיקה */
+.stats-row { display: flex; gap: 15px; margin-bottom: 25px; }
+.stats-card { background: #eff6ff; padding: 20px; border-radius: 10px; flex: 1; text-align: center; }
+.stats-card h3 { font-size: 32px; color: #1d4ed8; margin-bottom: 5px; }
+.stats-card p { color: #475569; margin: 0; font-weight: 500; }
+.alert-card { background: #fef2f2; border: 1px solid #fecaca; padding: 15px 20px; border-radius: 8px; margin-bottom: 25px; }
+.alert-card h4 { color: #b91c1c; margin-bottom: 8px; }
+
+/* חלון צף (Modal) */
+.modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; }
+.modal-content { background: white; padding: 30px; border-radius: 15px; width: 500px; max-width: 90%; position: relative; max-height: 90vh; overflow-y: auto; }
+.close-modal-btn { position: absolute; top: 15px; left: 15px; background: #f1f5f9; border: none; border-radius: 50%; width: 32px; height: 32px; font-size: 18px; cursor: pointer; color: #64748b; display: flex; align-items: center; justify-content: center; padding: 0; }
+.close-modal-btn:hover { background: #e2e8f0; color: #0f172a; }
+.modal-back-btn { position: absolute; top: 15px; right: 15px; background: transparent; border: none; color: #3b82f6; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 6px; transition: all 0.2s; }
+.modal-back-btn:hover { background: #eff6ff; color: #2563eb; }
+
+/* =========================================
+   אלמנטים חדשים בדשבורד (גרף, כפתורים)
+   ========================================= */
+.dashboard-chart-card { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 40px; }
+.dashboard-chart-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; color: #1e293b; }
+.dashboard-chart-header h2 { margin: 0; font-size: 22px; }
+
+.create-exam-btn { background: #10b981; color: white; border: none; padding: 16px 30px; border-radius: 8px; font-size: 18px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 12px; transition: background 0.2s; }
+.create-exam-btn:hover { background: #059669; }
+
+.exam-title-container { display: flex; align-items: center; gap: 10px; margin-bottom: 5px; }
+.exam-title-input { font-size: 24px; font-weight: bold; color: #1e293b; border: 2px solid transparent; background: transparent; padding: 4px 8px; border-radius: 6px; font-family: inherit; width: 350px; transition: all 0.2s; }
+.exam-title-input:hover { background: #f8fafc; border-color: #e2e8f0; }
+.exam-title-input:focus { outline: none; background: white; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+
+.student-feedback-badge { background-color: #f8fafc; border: 1px solid #e2e8f0; padding: 12px 15px; border-radius: 8px; margin-bottom: 20px; font-weight: 500; color: #334155; text-align: center; font-size: 15px; }
+.student-feedback-badge.warning { background-color: #fef2f2; border-color: #fecaca; color: #b91c1c; }
+.student-feedback-badge.success { background-color: #ecfdf5; border-color: #a7f3d0; color: #047857; }
+.student-feedback-badge.neutral { background-color: #eff6ff; border-color: #bfdbfe; color: #1d4ed8; }
+
+.teacher-notes-section { margin-top: 20px; background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 15px; }
+.teacher-notes-section h4 { margin-top: 0; margin-bottom: 10px; color: #334155; display: flex; align-items: center; gap: 8px; }
+.teacher-notes-textarea { width: 100%; min-height: 80px; padding: 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 14px; resize: vertical; box-sizing: border-box; text-align: right; transition: border-color 0.2s; background-color: white; }
+.teacher-notes-textarea:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+
+.progress-section { background: #f8fafc; padding: 15px; border-radius: 8px; margin-bottom: 20px; border: 1px solid #e2e8f0; }
+.progress-text { font-size: 14px; color: #475569; margin-bottom: 8px; display: flex; justify-content: space-between; font-weight: 500; }
+.progress-container { background: #e2e8f0; border-radius: 8px; height: 10px; width: 100%; overflow: hidden; }
+.progress-bar { background: #10b981; height: 100%; transition: width 0.3s ease; }
+
+.anomaly-warning { border: 2px solid #f59e0b !important; background-color: #fef3c7 !important; color: #b45309 !important; }
+.anomaly-tooltip { font-size: 11px; color: #b45309; display: block; margin-top: 5px; font-weight: 600; }
+
+.raw-summary-box { background: white; border: 1px dashed #94a3b8; padding: 20px; border-radius: 8px; margin-bottom: 25px; }
+.raw-summary-box h4 { margin-top: 0; color: #334155; margin-bottom: 12px; }
+.raw-summary-box ul { margin: 0; padding-right: 20px; color: #475569; font-size: 14px; line-height: 1.6; }
+.raw-summary-box li strong { color: #0f172a; }
+
+.at-risk-list { list-style: none; padding: 0; margin: 0; max-height: 350px; overflow-y: auto; }
+.at-risk-list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; margin-bottom: 8px; border-radius: 8px; border-right: 4px solid #ef4444; }
+.at-risk-info { display: flex; flex-direction: column; }
+.at-risk-name { font-weight: 600; color: #1e293b; font-size: 16px; }
+.at-risk-avg { font-size: 13px; color: #ef4444; font-weight: 500; margin-top: 4px; }
+
+.all-students-list-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; border-bottom: 1px solid #e2e8f0; background: #f8fafc; margin-bottom: 8px; border-radius: 8px; border-right: 4px solid #3b82f6; transition: all 0.2s; }
+.all-students-list-item:hover { background: #f1f5f9; border-color: #cbd5e1; }
+.all-students-list { list-style: none; padding: 0; margin: 0; max-height: 400px; overflow-y: auto; }
+
+.class-selector-container { display: flex; align-items: center; gap: 15px; background: white; padding: 12px 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 25px; }
+.class-selector-container strong { color: #1e293b; font-size: 16px; }
+.class-selector { padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 16px; font-family: inherit; background-color: #f8fafc; color: #0f172a; font-weight: 500; cursor: pointer; min-width: 150px; }
+.add-class-btn { background: #f1f5f9; color: #3b82f6; border: none; padding: 8px 15px; border-radius: 6px; cursor: pointer; font-weight: 600; font-family: inherit; transition: all 0.2s; }
+.add-class-btn:hover { background: #e2e8f0; color: #2563eb; }
+.delete-class-btn { background: #fee2e2; color: #ef4444; border: none; padding: 8px 12px; border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; margin-right: auto; }
+.delete-class-btn:hover { background: #fecaca; color: #dc2626; }
+
+.student-tags-container { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.student-tag { font-size: 11px; background: #e0e7ff; color: #4338ca; padding: 3px 8px; border-radius: 12px; font-weight: 500; display: flex; align-items: center; gap: 4px; }
+.remove-tag-btn { background: transparent; border: none; color: #818cf8; cursor: pointer; padding: 0; font-size: 12px; line-height: 1; }
+.remove-tag-btn:hover { color: #312e81; }
+.add-tag-btn { font-size: 11px; background: transparent; border: 1px dashed #94a3b8; color: #64748b; cursor: pointer; border-radius: 12px; padding: 3px 8px; transition: all 0.2s; }
+.add-tag-btn:hover { background: #f1f5f9; color: #334155; border-color: #64748b; }
+
+.custom-dialog-content { background: white; padding: 30px; border-radius: 12px; width: 400px; max-width: 90%; box-shadow: 0 10px 25px rgba(0,0,0,0.15); text-align: right; }
+.custom-dialog-content h3 { margin-top: 0; margin-bottom: 10px; color: #0f172a; font-size: 20px; }
+.custom-dialog-content p { color: #475569; margin-bottom: 20px; line-height: 1.5; }
+.dialog-input { width: 100%; padding: 10px 15px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 16px; font-family: inherit; margin-bottom: 20px; box-sizing: border-box; }
+.dialog-input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 12px; }
+.dialog-btn { padding: 8px 16px; border-radius: 6px; font-size: 15px; font-weight: 600; font-family: inherit; cursor: pointer; transition: all 0.2s; border: none; }
+.dialog-btn-cancel { background: #f1f5f9; color: #475569; }
+.dialog-btn-cancel:hover { background: #e2e8f0; color: #0f172a; }
+.dialog-btn-confirm { background: #3b82f6; color: white; }
+.dialog-btn-confirm:hover { background: #2563eb; }
+.dialog-btn-danger { background: #ef4444; color: white; }
+.dialog-btn-danger:hover { background: #dc2626; }
+
+.header-title-row { display: flex; align-items: center; }
+.edit-profile-btn { background: #f1f5f9; border: none; color: #64748b; cursor: pointer; padding: 8px; border-radius: 50%; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; margin-right: 15px; }
+.edit-profile-btn:hover { background: #e2e8f0; color: #3b82f6; }
+.form-group { margin-bottom: 20px; text-align: right; }
+.form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #334155; }
+.form-group input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; font-family: inherit; box-sizing: border-box; transition: border-color 0.2s; }
+.form-group input:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1); }
+
+.reports-container { padding: 40px; max-width: 1200px; margin: 0 auto; }
+.report-section { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); margin-bottom: 30px; }
+.report-section h3 { color: #1e293b; margin-top: 0; margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+.insights-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.insight-card { background: #f8fafc; border: 1px solid #e2e8f0; padding: 20px; border-radius: 10px; }
+.insight-card h4 { margin-top: 0; color: #3b82f6; margin-bottom: 15px; }
+.insight-list { list-style: none; padding: 0; margin: 0; }
+.insight-list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #cbd5e1; color: #475569; }
+.insight-list li:last-child { border-bottom: none; }
+.insight-list li strong { color: #0f172a; }
+.btn-purple { background-color: #8b5cf6 !important; color: white !important; }
+.btn-purple:hover { background-color: #7c3aed !important; }
+.report-print-btn { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-family: inherit; font-weight: 600; display: flex; align-items: center; gap: 8px; transition: all 0.2s; }
+.report-print-btn:hover { background: #e2e8f0; color: #0f172a; }
+
+/* =========================================
+   התאמות הדפסה חזקות לניקוי קריסות
+   ========================================= */
+@media print {
+  * {
+    /* נטרול כל הגדרות הגלילה שקורעות את הדפדפן בהדפסה */
+    overflow: visible !important;
+    max-height: none !important;
+  }
+
+  html, body, #root, .dashboard-container, .reports-container, .dashboard-home, .panel {
+    display: block !important;
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .top-nav, 
+  .report-print-btn, 
+  .back-btn, 
+  .action-section, 
+  .modal-overlay,
+  .class-selector-container,
+  .edit-profile-btn,
+  .export-btn,
+  .add-btn,
+  .table-header-controls {
+    display: none !important;
+  }
+
+  .report-section {
+    border: 1px solid #cbd5e1 !important;
+    margin-bottom: 20px !important;
+    padding: 20px !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .insight-card {
+    page-break-inside: avoid;
+    break-inside: avoid;
+    border: 1px solid #cbd5e1 !important;
+  }
+
+  .welcome-header {
+    text-align: center;
+    border-bottom: 2px solid #0f172a;
+    padding-bottom: 10px;
+    margin-bottom: 30px;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 1cm;
+  }
+}
